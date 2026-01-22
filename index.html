@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IRON MEN | Daniel Joseph</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+/* HEADER */
+header{
+    background:black;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid red;
+}
+
+header h1{
+    color:red;
+    letter-spacing:4px;
+}
+
+header p{
+    color:#ccc;
+    font-size:14px;
+}
+
+/* HERO */
+.hero{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:60px;
+}
+
+.hero span{
+    color:red;
+}
+
+.hero p{
+    font-size:20px;
+    color:#ccc;
+    margin-top:10px;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:15px 30px;
+    font-size:18px;
+    background:red;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* MESSAGE SCREEN */
+#message{
+    display:none;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+#message h1{
+    font-size:100px;
+    font-weight:900;
+    background:linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        violet,
+        red
+    );
+    background-size:400%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:colorMove 3s linear infinite;
+}
+
+/* ANIMATION */
+@keyframes colorMove{
+    0%{background-position:0%;}
+    100%{background-position:400%;}
+}
+
+/* SECTION */
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+section h3{
+    font-size:40px;
+    color:red;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#111;
+    padding:25px;
+    width:250px;
+    border:2px solid red;
+}
+
+/* FOOTER */
+footer{
+    background:black;
+    padding:15px;
+    text-align:center;
+    border-top:3px solid red;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>IRON MEN</h1>
+    <p>Created by <strong>Daniel Joseph</strong></p>
+</header>
+
+<div class="hero" id="mainContent">
+    <h2>BUILT BY <span>DANIEL</span></h2>
+    <p>Strength • Discipline • Style</p>
+    <button onclick="showMessage()">JOIN NOW</button>
+</div>
+
+<section id="info">
+    <h3>What I Represent</h3>
+    <div class="cards">
+        <div class="card">Gym Lifestyle</div>
+        <div class="card">Men Fashion</div>
+        <div class="card">Strong Mindset</div>
+    </div>
+</section>
+
+<footer>
+    © 2026 IRON MEN | Daniel Joseph
+</footer>
+
+<!-- BIG MESSAGE -->
+<div id="message">
+    <h1>PHILLIPINTA PARI</h1>
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("mainContent").style.display="none";
+    document.getElementById("info").style.display="none";
+    document.querySelector("footer").style.display="none";
+    document.getElementById("message").style.display="flex";
+}
+</script>
+
+</body>
+</html>
