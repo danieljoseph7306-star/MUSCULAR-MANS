@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+*{box-sizing:border-box;}
 body{
     margin:0;
     background:#0b0b0b;
@@ -16,29 +17,30 @@ body{
 /* HEADER */
 header{
     background:black;
-    padding:20px;
+    padding:15px;
     text-align:center;
     border-bottom:3px solid red;
 }
 
 header h1{
     color:red;
-    letter-spacing:4px;
+    letter-spacing:3px;
+    font-size:28px;
 }
 
 header p{
     color:#ccc;
-    font-size:14px;
+    font-size:13px;
 }
 
 /* HERO */
 .hero{
-    padding:80px 20px;
+    padding:60px 15px;
     text-align:center;
 }
 
 .hero h2{
-    font-size:60px;
+    font-size:48px;
 }
 
 .hero span{
@@ -46,34 +48,75 @@ header p{
 }
 
 .hero p{
-    font-size:20px;
+    font-size:18px;
     color:#ccc;
     margin-top:10px;
 }
 
 .hero button{
     margin-top:25px;
-    padding:15px 30px;
-    font-size:18px;
+    padding:14px 28px;
+    font-size:16px;
     background:red;
     color:white;
     border:none;
     cursor:pointer;
 }
 
-/* MESSAGE SCREEN */
-#message{
-    display:none;
-    height:100vh;
-    background:black;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+/* SECTION */
+section{
+    padding:40px 15px;
     text-align:center;
 }
 
+section h3{
+    font-size:32px;
+    color:red;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    width:100%;
+    max-width:300px;
+    border:2px solid red;
+}
+
+/* FOOTER */
+footer{
+    background:black;
+    padding:12px;
+    text-align:center;
+    border-top:3px solid red;
+    font-size:13px;
+}
+
+/* MESSAGE SCREEN FIXED POSITION */
+#message{
+    display:none; /* HIDDEN INITIALLY */
+    position:fixed; /* IMPORTANT: remove from scroll flow */
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:9999; /* on top of everything */
+    padding:20px;
+}
+
 #message h1{
-    font-size:100px;
+    font-size:70px;
     font-weight:900;
     background:linear-gradient(
         90deg,
@@ -90,6 +133,7 @@ header p{
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
     animation:colorMove 3s linear infinite;
+    word-break:break-word;
 }
 
 /* ANIMATION */
@@ -98,46 +142,18 @@ header p{
     100%{background-position:400%;}
 }
 
-/* SECTION */
-section{
-    padding:60px 20px;
-    text-align:center;
-}
-
-section h3{
-    font-size:40px;
-    color:red;
-}
-
-/* CARDS */
-.cards{
-    display:flex;
-    gap:20px;
-    justify-content:center;
-    flex-wrap:wrap;
-}
-
-.card{
-    background:#111;
-    padding:25px;
-    width:250px;
-    border:2px solid red;
-}
-
-/* FOOTER */
-footer{
-    background:black;
-    padding:15px;
-    text-align:center;
-    border-top:3px solid red;
-    font-size:14px;
+/* MOBILE FIX */
+@media (max-width:600px){
+    .hero h2{font-size:36px;}
+    section h3{font-size:26px;}
+    #message h1{font-size:48px;}
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="header">
     <h1>IRON MEN</h1>
     <p>Created by <strong>Daniel Joseph</strong></p>
 </header>
@@ -157,20 +173,24 @@ footer{
     </div>
 </section>
 
-<footer>
+<footer id="footer">
     © 2026 IRON MEN | Daniel Joseph
 </footer>
 
-<!-- BIG MESSAGE -->
+<!-- MESSAGE ONLY SHOWN AFTER CLICK -->
 <div id="message">
     <h1>PHILLIPINTA PARI</h1>
 </div>
 
 <script>
 function showMessage(){
+    // HIDE NORMAL CONTENT
+    document.getElementById("header").style.display="none";
     document.getElementById("mainContent").style.display="none";
     document.getElementById("info").style.display="none";
-    document.querySelector("footer").style.display="none";
+    document.getElementById("footer").style.display="none";
+
+    // SHOW MESSAGE
     document.getElementById("message").style.display="flex";
 }
 </script>
